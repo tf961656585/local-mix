@@ -22,6 +22,15 @@
 2. 需要设计层导航时，再读 `docs/agent-map.yaml`。
 3. 按 `docs/agent-map.yaml` 定向读取最小必要设计文档。
 
+## 测试方案
+
+- 框架：Node.js 内置 `node:test` + `node:assert/strict`
+- 运行：`node --import tsx --test test/**/*.test.ts`
+- 类型检查：`tsc -p tsconfig.json --noEmit`
+- 测试文件按领域分目录，统一 `*.test.ts` 命名
+- `test/helpers/server-harness.ts`：启动真实被测服务，返回 baseUrl / close() / envKeys
+- `test/helpers/upstream-stub.ts`：启动 mock upstream server，记录请求并允许自定义响应
+
 ## 设计主口径
 
 当前设计层主文档为:
