@@ -1,0 +1,1 @@
+load @AGENTS.md as CLAUDE.md

@@ -1,0 +1,72 @@
+version: 1
+
+reading_order:
+  - AGENTS.md
+  - docs/business-scope.md
+  - docs/rules-and-boundaries.md
+  - docs/configuration.md
+  - docs/openai-responses-adapter-spec.md
+  - docs/implementation-baseline.md
+
+primary_documents:
+  business_scope:
+    path: docs/business-scope.md
+    purpose: 定义本项目是什么、服务谁、解决什么、明确不做什么
+  rules_and_boundaries:
+    path: docs/rules-and-boundaries.md
+    purpose: 定义职责边界、错误归属、转发原则与运行约束
+  configuration:
+    path: docs/configuration.md
+    purpose: 定义首版 yaml 配置结构、固定三槽位直连上游语义与本地结构校验边界
+  openai_responses_adapter_spec:
+    path: docs/openai-responses-adapter-spec.md
+    purpose: 定义接 OpenAI Responses 上游时，本地适配器的职责、边界与最小闭环
+  implementation_baseline:
+    path: docs/implementation-baseline.md
+    purpose: 定义首版实现技术栈、CLI 形态、转发口径、验证策略与交付范围
+
+reference_documents:
+  capture_method:
+    path: docs/capture-method.md
+    purpose: 定义 Claude Code 与 Codex 的抓样方法、脱敏约束与归档方式
+  claude_code_capture_record:
+    path: docs/claude-code-capture-record.md
+    purpose: 保存一次真实抓样得到的 Claude Code 与 Codex 输入面分析记录，供实现与排障时按需查看
+
+task_routes:
+  scope_alignment:
+    read:
+      - docs/business-scope.md
+      - docs/rules-and-boundaries.md
+      - docs/openai-responses-adapter-spec.md
+  boundary_alignment:
+    read:
+      - docs/rules-and-boundaries.md
+      - docs/configuration.md
+      - docs/openai-responses-adapter-spec.md
+  configuration_alignment:
+    read:
+      - docs/configuration.md
+      - docs/rules-and-boundaries.md
+      - docs/openai-responses-adapter-spec.md
+  implementation_entry:
+    read:
+      - docs/business-scope.md
+      - docs/rules-and-boundaries.md
+      - docs/configuration.md
+      - docs/openai-responses-adapter-spec.md
+      - docs/implementation-baseline.md
+  implementation_defaults:
+    read:
+      - docs/implementation-baseline.md
+      - docs/rules-and-boundaries.md
+      - docs/openai-responses-adapter-spec.md
+  protocol_reference:
+    read:
+      - docs/capture-method.md
+      - docs/claude-code-capture-record.md
+
+notes:
+  - 当前仓库的设计主口径已经从 AGENTS 细节段落下沉到 docs 目录。
+  - 设计层新增内容优先补入现有主文档；只有 concern 明显新增时才扩文档集合。
+  - 抓样记录属于实现参考材料，不替代主设计文档。

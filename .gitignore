@@ -1,0 +1,22 @@
+node_modules
+dist
+docs/references/claude-code-capture/
+local-mix.yaml
+.env
+.env.*
+.DS_Store
+*.log
+.claude/
+scripts/
+
+# Capture data
+docs/captures/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db

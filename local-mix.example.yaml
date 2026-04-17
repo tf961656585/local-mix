@@ -1,0 +1,27 @@
+# Copy this file to ./local-mix.yaml, then replace the example values below.
+server:
+  host: 127.0.0.1
+  port: 4318
+
+slots:
+  opus:
+    # Upstream protocol type for this fixed slot.
+    upstream_api: anthropic_messages
+    # Upstream base URL. Requests will keep the original path and query.
+    base_url: https://provider-a.example.com
+    # Real upstream model identifier bound to the fixed opus slot.
+    model: provider-a-opus-model
+    # Environment variable name that stores the upstream API key.
+    api_key_env: PROVIDER_A_API_KEY
+
+  sonnet:
+    upstream_api: openai_responses
+    base_url: https://provider-b.example.com/v1
+    model: gpt-5.2
+    api_key_env: PROVIDER_B_API_KEY
+
+  haiku:
+    upstream_api: anthropic_messages
+    base_url: https://provider-c.example.com
+    model: provider-c-haiku-model
+    api_key_env: PROVIDER_C_API_KEY
