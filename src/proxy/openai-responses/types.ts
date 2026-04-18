@@ -5,17 +5,32 @@ export interface OpenAIResponsesRequest {
   instructions?: string;
   prompt_cache_key?: string;
   previous_response_id?: string;
-  tools?: unknown[];
-  tool_choice?: unknown;
+  tools?: OpenAIResponsesTool[];
+  tool_choice?: OpenAIResponsesToolChoice;
   parallel_tool_calls?: boolean;
   max_output_tokens?: number;
-  reasoning?: {
-    effort: string;
-  };
+  reasoning?: OpenAIResponsesReasoning;
   include?: string[];
   client_metadata?: Record<string, string>;
   metadata?: Record<string, string>;
   store?: boolean;
+}
+
+export interface OpenAIResponsesTool {
+  type: "function";
+  name: string;
+  description: string;
+  strict: boolean;
+  parameters: Record<string, unknown>;
+}
+
+export type OpenAIResponsesToolChoice = "auto" | "required" | {
+  type: "function";
+  name: string;
+};
+
+export interface OpenAIResponsesReasoning {
+  effort: "low" | "medium" | "high";
 }
 
 export interface AnthropicMessageResponse {

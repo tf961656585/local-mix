@@ -1,6 +1,12 @@
 import { SLOT_NAMES, type SlotName } from "../domain/slot.js";
 import { LocalError } from "../errors/local-error.js";
-import type { LocalMixConfig, ServerConfig, SlotConfig, UpstreamApi } from "./types.js";
+import type {
+  LocalMixConfig,
+  OpenAIThinkingEffort,
+  ServerConfig,
+  SlotConfig,
+  UpstreamApi,
+} from "./types.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -43,6 +49,25 @@ function parseUpstreamApi(value: unknown, slot: SlotName): UpstreamApi {
   );
 }
 
+function parseOpenAIThinkingEffort(
+  value: unknown,
+  slot: SlotName,
+): OpenAIThinkingEffort | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (value === "low" || value === "medium" || value === "high") {
+    return value;
+  }
+
+  throw new LocalError(
+    500,
+    "internal_server_error",
+    `invalid config field: slots.${slot}.openai_thinking_effort (allowed: low, medium, high)`,
+  );
+}
+
 function parseSlotConfig(input: unknown, slot: SlotName): SlotConfig {
   if (!isRecord(input)) {
     throw new LocalError(500, "internal_server_error", `invalid config field: slots.${slot}`);
@@ -53,6 +78,7 @@ function parseSlotConfig(input: unknown, slot: SlotName): SlotConfig {
     base_url: requireNonEmptyString(input.base_url, `slots.${slot}.base_url`),
     model: requireNonEmptyString(input.model, `slots.${slot}.model`),
     api_key_env: requireNonEmptyString(input.api_key_env, `slots.${slot}.api_key_env`),
+    openai_thinking_effort: parseOpenAIThinkingEffort(input.openai_thinking_effort, slot),
   };
 }
 

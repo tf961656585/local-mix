@@ -1,11 +1,17 @@
 import { LocalError } from "../../errors/local-error.js";
 import { resolvePromptCacheKey } from "./prompt-cache-key.js";
-import type { OpenAIResponsesRequest } from "./types.js";
+import type {
+  OpenAIResponsesReasoning,
+  OpenAIResponsesRequest,
+  OpenAIResponsesTool,
+  OpenAIResponsesToolChoice,
+} from "./types.js";
 
 export function translateAnthropicRequestToOpenAIResponses(
   body: Record<string, unknown>,
   upstreamModel: string,
   requestHeaders: Headers,
+  thinkingEffort?: "low" | "medium" | "high",
 ): OpenAIResponsesRequest {
   const request: OpenAIResponsesRequest = {
     model: upstreamModel,
@@ -46,7 +52,7 @@ export function translateAnthropicRequestToOpenAIResponses(
     request.parallel_tool_calls = true;
   }
 
-  const reasoning = translateThinking(body.thinking);
+  const reasoning = translateThinking(body.thinking, thinkingEffort);
   if (reasoning) {
     request.reasoning = reasoning;
     request.include = ["reasoning.encrypted_content"];
@@ -188,7 +194,7 @@ function stripBillingHeader(text: string): string {
   return text.replace(/^x-anthropic-billing-header:.*\n?/i, "");
 }
 
-function translateTools(tools: unknown): unknown[] {
+function translateTools(tools: unknown): OpenAIResponsesTool[] {
   if (tools === undefined) {
     return [];
   }
@@ -216,7 +222,7 @@ function translateTools(tools: unknown): unknown[] {
 }
 
 function translateToolChoice(toolChoice: unknown): {
-  tool_choice?: unknown;
+  tool_choice?: OpenAIResponsesToolChoice;
   parallel_tool_calls?: boolean;
 } {
   if (toolChoice === undefined) {
@@ -263,7 +269,10 @@ function translateToolChoice(toolChoice: unknown): {
   throw new LocalError(400, "invalid_request_error", "unsupported tool_choice type");
 }
 
-function translateThinking(thinking: unknown): OpenAIResponsesRequest["reasoning"] | undefined {
+function translateThinking(
+  thinking: unknown,
+  thinkingEffort?: "low" | "medium" | "high",
+): OpenAIResponsesReasoning | undefined {
   if (thinking === undefined || thinking === null || thinking === false) {
     return undefined;
   }
@@ -273,7 +282,7 @@ function translateThinking(thinking: unknown): OpenAIResponsesRequest["reasoning
   }
 
   return {
-    effort: "high",
+    effort: thinkingEffort ?? "high",
   };
 }
 

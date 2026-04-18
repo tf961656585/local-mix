@@ -19,6 +19,7 @@ slots:
     base_url: https://provider-b.example.com/v1
     model: gpt-5.2
     api_key_env: PROVIDER_B_API_KEY
+    # openai_thinking_effort: medium
 
   haiku:
     upstream_api: anthropic_messages

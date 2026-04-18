@@ -75,6 +75,10 @@ local server 信息用于定义本地代理自身如何被连接。
 
 当槽位声明为 `openai_responses` 时，当前实现按固定供应商 `right.codes` 的真实流式行为解释该配置，而不是把它视为“任意标准 Responses 供应商”的通用兼容声明。
 
+当槽位声明为 `openai_responses` 时，可选配置字段如下:
+
+- `openai_thinking_effort`：控制发往上游的 `reasoning.effort` 取值。允许值: `low`、`medium`、`high`。不配置时默认 `high`。仅对 `openai_responses` 槽位生效。
+
 ## 请求模型名与槽位关系
 
 首版不把“请求里的模型名如何归到 `opus`、`sonnet`、`haiku`”做成配置。
@@ -118,6 +122,7 @@ slots:
     base_url: https://right.codes/codex/v1
     model: gpt-5.4
     api_key_env: RIGHT_CODES_API_KEY
+    # openai_thinking_effort: medium
 
   haiku:
     upstream_api: openai_responses

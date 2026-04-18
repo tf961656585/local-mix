@@ -23,6 +23,7 @@ export async function forwardOpenAIResponses(input: ForwardMessagesInput): Promi
     input.body,
     slotConfig.model,
     input.requestHeaders,
+    slotConfig.openai_thinking_effort,
   );
 
   input.logger.requestRouted(input.slot, slotConfig.upstream_api, slotConfig.model, upstreamUrl);

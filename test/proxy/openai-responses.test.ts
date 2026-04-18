@@ -96,6 +96,56 @@ test("translateAnthropicRequestToOpenAIResponses 在未显式指定 tool_choice 
   });
 });
 
+test("translateAnthropicRequestToOpenAIResponses 使用配置的 thinking_effort", () => {
+  const translated = translateAnthropicRequestToOpenAIResponses(
+    {
+      messages: [
+        { role: "user", content: [{ type: "text", text: "hello" }] },
+      ],
+      thinking: { type: "adaptive" },
+      stream: true,
+    },
+    "gpt-5.4",
+    new Headers(),
+    "medium",
+  );
+
+  assert.deepEqual(translated.reasoning, { effort: "medium" });
+});
+
+test("translateAnthropicRequestToOpenAIResponses 支持 low effort", () => {
+  const translated = translateAnthropicRequestToOpenAIResponses(
+    {
+      messages: [
+        { role: "user", content: [{ type: "text", text: "hello" }] },
+      ],
+      thinking: { type: "adaptive" },
+      stream: true,
+    },
+    "gpt-5.4",
+    new Headers(),
+    "low",
+  );
+
+  assert.deepEqual(translated.reasoning, { effort: "low" });
+});
+
+test("translateAnthropicRequestToOpenAIResponses 在 thinking 禁用时不设置 reasoning 忽略 thinkingEffort", () => {
+  const translated = translateAnthropicRequestToOpenAIResponses(
+    {
+      messages: [
+        { role: "user", content: [{ type: "text", text: "hello" }] },
+      ],
+      stream: true,
+    },
+    "gpt-5.4",
+    new Headers(),
+    "medium",
+  );
+
+  assert.equal(translated.reasoning, undefined);
+});
+
 test("translateAnthropicRequestToOpenAIResponses 可基于 cache_control 生成降级缓存键", () => {
   const buildRequest = (volatileTail: string) => translateAnthropicRequestToOpenAIResponses(
     {
@@ -153,7 +203,22 @@ test("formatUpstreamRequestLog 输出上游请求结构摘要", () => {
       { type: "function_call_output" },
     ],
     instructions: "a".repeat(210),
-    tools: [{ type: "function" }, { type: "function" }],
+    tools: [
+      {
+        type: "function",
+        name: "lookup_weather",
+        description: "Look up the weather for a city.",
+        strict: true,
+        parameters: { type: "object", properties: {} },
+      },
+      {
+        type: "function",
+        name: "lookup_time",
+        description: "Look up the local time for a city.",
+        strict: true,
+        parameters: { type: "object", properties: {} },
+      },
+    ],
     reasoning: { effort: "high" },
     include: ["reasoning.encrypted_content"],
     client_metadata: {
